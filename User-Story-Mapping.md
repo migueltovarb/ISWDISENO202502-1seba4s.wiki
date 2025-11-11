@@ -225,5 +225,3 @@ Permitir el **flujo completo de reserva básica end-to-end**: buscar → elegir 
 | **12) Staff: Búsqueda/gestión** | • Búsqueda básica por código/estado | • HU-17 Gestión avanzada (nombre, fechas, estado; acciones rápidas) | • Panel operativo con colas y SLA internos |
 
 ---
-
-## Visualización del Story Map
