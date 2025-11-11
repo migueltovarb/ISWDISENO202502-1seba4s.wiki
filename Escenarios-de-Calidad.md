@@ -1,198 +1,209 @@
-Los escenarios de calidad definen cómo el sistema debe comportarse ante estímulos específicos, con medidas cuantificables de éxito.
+---
+
+## EC01: Seguridad - Acceso sin autenticación
+
+| Atributo | Descripción |
+|----------|-------------|
+| **Identificador** | EC01 |
+| **Atributo de Calidad** | Seguridad (RNF01) |
+| **Escenario** | Un usuario intenta usar el sistema sin haber iniciado sesión |
+| **Estímulo** | El usuario intenta acceder a cualquier funcionalidad del sistema sin credenciales |
+| **Fuente del Estímulo** | Usuario no autenticado |
+| **Entorno** | Sistema funcionando normalmente |
+| **Artefacto** | Módulo de autenticación y sistema de seguridad |
+| **Respuesta** | El sistema bloquea el acceso y solicita que inicie sesión |
+| **Medida de Respuesta** | • El usuario no puede realizar ninguna acción sin haber iniciado sesión<br>• El sistema muestra mensaje: "Debe iniciar sesión para continuar"<br>• El bloqueo ocurre inmediatamente<br>• Se registra el intento en el historial del sistema |
 
 ---
 
-## RN-Q1. Rendimiento: búsqueda de disponibilidad
+## EC02: Rendimiento - Búsqueda de disponibilidad
 
-| Aspecto | Descripción |
-|---------|-------------|
-| **Contexto** | Carga normal (usuarios navegando) |
+| Atributo | Descripción |
+|----------|-------------|
+| **Identificador** | EC02 |
+| **Atributo de Calidad** | Rendimiento (RNF01) |
+| **Escenario** | Carga normal con usuarios navegando |
 | **Estímulo** | El cliente ejecuta "buscar disponibilidad" con fechas válidas y 2 huéspedes |
+| **Fuente del Estímulo** | Cliente desde interfaz web |
+| **Entorno** | Sistema bajo carga normal (50 usuarios concurrentes) |
+| **Artefacto** | API de búsqueda y motor de disponibilidad |
 | **Respuesta** | El sistema calcula disponibilidad y precios y retorna resultados |
-| **Medida** | p95 ≤ 2 s; p99 ≤ 4 s; tasa de error < 1% |
-
-### Escenario BDD
-
-**Dado** 50 usuarios concurrentes  
-**Cuando** consultan `GET /api/v1/availability` con parámetros válidos  
-**Entonces** el p95 de latencia es ≤ 2 s y la tasa de 5xx < 1%
+| **Medida de Respuesta** | • p95 de latencia ≤ 2 s<br>• p99 de latencia ≤ 4 s<br>• Tasa de error < 1%<br>• Tasa de 5xx < 1% |
 
 ---
 
-## RN-Q2. Rendimiento: confirmación de pago
+## EC03: Rendimiento - Confirmación de pago
 
-| Aspecto | Descripción |
-|---------|-------------|
-| **Contexto** | Pico de demanda (campaña o temporada alta) |
+| Atributo | Descripción |
+|----------|-------------|
+| **Identificador** | EC03 |
+| **Atributo de Calidad** | Rendimiento (RNF02) |
+| **Escenario** | Pico de demanda durante campaña o temporada alta |
 | **Estímulo** | 10 confirmaciones de pago por minuto vía webhook/return URL |
+| **Fuente del Estímulo** | Pasarela de pagos externa |
+| **Entorno** | Sistema bajo carga pico |
+| **Artefacto** | Módulo de procesamiento de pagos y webhooks |
 | **Respuesta** | El sistema actualiza reservas a "Confirmada" y emite confirmación |
-| **Medida** | p95 de procesamiento ≤ 3 s por confirmación; sin pérdidas de eventos |
-
-### Escenario BDD
-
-**Dado** 10 eventos/min de confirmación  
-**Cuando** llegan webhooks firmados  
-**Entonces** el sistema confirma la reserva y envía email en ≤ 3 s p95
+| **Medida de Respuesta** | • p95 de procesamiento ≤ 3 s por confirmación<br>• Sin pérdidas de eventos<br>• El sistema confirma la reserva y envía email en ≤ 3 s p95<br>• Tasa de éxito ≥ 99% |
 
 ---
 
-## RN-Q3. Escalabilidad horizontal del API
+## EC04: Escalabilidad - Escalado horizontal del API
 
-| Aspecto | Descripción |
-|---------|-------------|
-| **Contexto** | Incremento súbito de tráfico x3 |
-| **Estímulo** | Aumento de RPS en endpoints de búsqueda y reservas |
+| Atributo | Descripción |
+|----------|-------------|
+| **Identificador** | EC04 |
+| **Atributo de Calidad** | Escalabilidad (RNF03) |
+| **Escenario** | Incremento súbito de tráfico x3 |
+| **Estímulo** | Aumento de RPS (Requests Per Second) en endpoints de búsqueda y reservas |
+| **Fuente del Estímulo** | Múltiples clientes concurrentes |
+| **Entorno** | Sistema bajo carga súbita |
+| **Artefacto** | API stateless y balanceador de carga |
 | **Respuesta** | Se agrega una réplica de la app (stateless) detrás del balanceador; sticky-session no requerida |
-| **Medida** | Error rate < 2% durante el escalado; latencia p95 no se degrada > 30% |
+| **Medida de Respuesta** | • Error rate < 2% durante el escalado<br>• Latencia p95 no se degrada > 30%<br>• El escalado ocurre automáticamente<br>• Tiempo de escalado < 5 minutos |
 
 ---
 
-## RN-Q4. Disponibilidad ante falla de pasarela de pagos
+## EC05: Disponibilidad - Falla de pasarela de pagos
 
-| Aspecto | Descripción |
-|---------|-------------|
-| **Contexto** | Pasarela externa intermitente |
+| Atributo | Descripción |
+|----------|-------------|
+| **Identificador** | EC05 |
+| **Atributo de Calidad** | Disponibilidad (RNF04) |
+| **Escenario** | Pasarela externa intermitente |
 | **Estímulo** | Timeout o 5xx al intentar preautorizar pago |
+| **Fuente del Estímulo** | Pasarela de pagos externa |
+| **Entorno** | Falla temporal de servicio externo |
+| **Artefacto** | Módulo de integración con pasarela de pagos |
 | **Respuesta** | Retries con backoff exponencial; la app se mantiene operativa para búsquedas/gestión |
-| **Medida** | La funcionalidad no relacionada a pagos mantiene disponibilidad ≥ 99%; máximo 3 reintentos con jitter; circuit breaker abierto 60 s |
+| **Medida de Respuesta** | • La funcionalidad no relacionada a pagos mantiene disponibilidad ≥ 99%<br>• Máximo 3 reintentos con jitter<br>• Circuit breaker abierto 60 s<br>• Se notifica al usuario sobre el problema temporal |
 
 ---
 
-## RN-Q5. Consistencia de inventario (anti-overbooking)
+## EC06: Consistencia - Anti-overbooking
 
-| Aspecto | Descripción |
-|---------|-------------|
-| **Contexto** | Reservas simultáneas en mismo rango |
+| Atributo | Descripción |
+|----------|-------------|
+| **Identificador** | EC06 |
+| **Atributo de Calidad** | Consistencia de inventario (RNF05) |
+| **Escenario** | Reservas simultáneas en mismo rango |
 | **Estímulo** | Dos clientes intentan confirmar pago sobre la última unidad disponible |
+| **Fuente del Estímulo** | Múltiples clientes concurrentes |
+| **Entorno** | Sistema bajo carga con inventario limitado |
+| **Artefacto** | Motor de gestión de inventario y reservas |
 | **Respuesta** | Validación de inventario justo antes de confirmar; una transacción se rechaza de forma amigable |
-| **Medida** | Tasa de overbooking 0%; tiempo de resolución del conflicto ≤ 1 s |
+| **Medida de Respuesta** | • Tasa de overbooking 0%<br>• Tiempo de resolución del conflicto ≤ 1 s<br>• Mensaje claro al cliente rechazado<br>• Se sugieren alternativas disponibles |
 
 ---
 
-## RN-Q6. Seguridad: autenticación/autorización
+## EC07: Seguridad - Autenticación con token inválido
 
-| Aspecto | Descripción |
-|---------|-------------|
-| **Contexto** | Acceso a endpoints protegidos |
-| **Estímulo** | Petición con JWT inválido/expirado a `POST /api/v1/reservations` |
+| Atributo | Descripción |
+|----------|-------------|
+| **Identificador** | EC07 |
+| **Atributo de Calidad** | Seguridad - Autenticación/Autorización (RNF06) |
+| **Escenario** | Acceso a endpoints protegidos |
+| **Estímulo** | Petición con JWT inválido/expirado a POST /api/v1/reservations |
+| **Fuente del Estímulo** | Cliente con token inválido o expirado |
+| **Entorno** | Sistema funcionando normalmente |
+| **Artefacto** | Módulo de autenticación JWT y middleware de seguridad |
 | **Respuesta** | Retornar 401/403 con mensaje y sin filtrar datos |
-| **Medida** | 100% de peticiones inválidas bloqueadas; logs con ID de correlación |
-
-### Escenario BDD
-
-**Dado** un token expirado  
-**Cuando** invoco un endpoint protegido  
-**Entonces** recibo 401 y no se ejecuta lógica de negocio
+| **Medida de Respuesta** | • 100% de peticiones inválidas bloqueadas<br>• Logs con ID de correlación<br>• No se ejecuta lógica de negocio<br>• Respuesta inmediata < 100ms |
 
 ---
 
-## RN-Q7. Seguridad: integridad de notificación de pago
+## EC08: Seguridad - Integridad de notificación de pago
 
-| Aspecto | Descripción |
-|---------|-------------|
-| **Contexto** | Retorno desde pasarela |
+| Atributo | Descripción |
+|----------|-------------|
+| **Identificador** | EC08 |
+| **Atributo de Calidad** | Seguridad - Integridad (RNF07) |
+| **Escenario** | Retorno desde pasarela de pagos |
 | **Estímulo** | Intento de callback sin firma válida o con nonce repetido |
+| **Fuente del Estímulo** | Posible atacante o error de integración |
+| **Entorno** | Sistema funcionando normalmente |
+| **Artefacto** | Módulo de validación de webhooks de pago |
 | **Respuesta** | Rechazo del evento; no se cambia el estado de la reserva |
-| **Medida** | 0 falsos positivos; todos los callbacks inválidos quedan auditados |
-
-### Escenario BDD
-
-**Dado** un webhook con firma inválida  
-**Cuando** es recibido  
-**Entonces** se responde 400 y no se modifica la reserva
+| **Medida de Respuesta** | • 0 falsos positivos<br>• Todos los callbacks inválidos quedan auditados<br>• Se responde 400 y no se modifica la reserva<br>• Alerta de seguridad si hay múltiples intentos |
 
 ---
 
-## RN-Q8. Protección contra abuso (rate limiting)
+## EC09: Seguridad - Protección contra abuso (Rate Limiting)
 
-| Aspecto | Descripción |
-|---------|-------------|
-| **Contexto** | Ataque de fuerza bruta o scraping |
-| **Estímulo** | 200 requests/min por IP a `/login` o `/availability` |
-| **Respuesta** | Aplicar rate limit (ej: 60 req/min/IP a login, 120 req/min/IP a availability) y devolver 429 |
-| **Medida** | Recursos protegidos; disponibilidad general no se degrada > 10% |
+| Atributo | Descripción |
+|----------|-------------|
+| **Identificador** | EC09 |
+| **Atributo de Calidad** | Seguridad - Protección contra abuso (RNF08) |
+| **Escenario** | Ataque de fuerza bruta o scraping |
+| **Estímulo** | 200 requests/min por IP a /login o /availability |
+| **Fuente del Estímulo** | Posible atacante o bot malicioso |
+| **Entorno** | Sistema bajo ataque |
+| **Artefacto** | Middleware de rate limiting |
+| **Respuesta** | Aplicar rate limit (60 req/min/IP a login, 120 req/min/IP a availability) y devolver 429 |
+| **Medida de Respuesta** | • Recursos protegidos<br>• Disponibilidad general no se degrada > 10%<br>• Se bloquea IP temporalmente tras exceder límite<br>• Se registra en logs de seguridad |
 
 ---
 
-## RN-Q9. Accesibilidad y usabilidad
+## EC10: Accesibilidad - Navegación por teclado y lector de pantalla
 
-| Aspecto | Descripción |
-|---------|-------------|
-| **Contexto** | Interfaz web pública |
+| Atributo | Descripción |
+|----------|-------------|
+| **Identificador** | EC10 |
+| **Atributo de Calidad** | Accesibilidad y usabilidad (RNF09) |
+| **Escenario** | Interfaz web pública |
 | **Estímulo** | Navegación por teclado y lector de pantalla |
+| **Fuente del Estímulo** | Usuario con discapacidad visual o motora |
+| **Entorno** | Sistema funcionando normalmente |
+| **Artefacto** | Interfaz web frontend |
 | **Respuesta** | Elementos con foco visible; etiquetas ARIA; contraste suficiente; mensajes de error coherentes |
-| **Medida** | Cumplimiento WCAG 2.1 AA en auditoría (Lighthouse/axe) ≥ 90 |
+| **Medida de Respuesta** | • Cumplimiento WCAG 2.1 AA en auditoría (Lighthouse/axe) ≥ 90<br>• Todos los elementos interactivos accesibles por teclado<br>• Contraste de color ≥ 4.5:1<br>• Etiquetas ARIA en todos los componentes |
 
 ---
 
-## RN-Q10. Observabilidad: trazas y métricas
+## EC11: Observabilidad - Trazas y métricas
 
-| Aspecto | Descripción |
-|---------|-------------|
-| **Contexto** | Flujo de reserva y pago |
+| Atributo | Descripción |
+|----------|-------------|
+| **Identificador** | EC11 |
+| **Atributo de Calidad** | Observabilidad (RNF10) |
+| **Escenario** | Flujo de reserva y pago |
 | **Estímulo** | Peticiones a availability → pre-reserva → pago → confirmación |
+| **Fuente del Estímulo** | Cliente completando flujo de reserva |
+| **Entorno** | Sistema funcionando normalmente |
+| **Artefacto** | Sistema de logging, métricas y trazas distribuidas |
 | **Respuesta** | Cada request con trace-id; métricas de latencia, throughput y error rate; logs estructurados |
-| **Medida** | 100% de requests con trace-id; dashboards con p95/p99 y tasa de errores por endpoint |
+| **Medida de Respuesta** | • 100% de requests con trace-id<br>• Dashboards con p95/p99 y tasa de errores por endpoint<br>• Logs estructurados en formato JSON<br>• Correlación end-to-end de transacciones |
 
 ---
 
-## RN-Q11. Resiliencia de notificaciones
+## EC12: Resiliencia - Falla de notificaciones
 
-| Aspecto | Descripción |
-|---------|-------------|
-| **Contexto** | Falla SMTP/SMS temporal |
+| Atributo | Descripción |
+|----------|-------------|
+| **Identificador** | EC12 |
+| **Atributo de Calidad** | Resiliencia de notificaciones (RNF11) |
+| **Escenario** | Falla SMTP/SMS temporal |
 | **Estímulo** | 5xx al enviar email de confirmación |
+| **Fuente del Estímulo** | Servicio de email/SMS externo |
+| **Entorno** | Falla temporal de servicio externo |
+| **Artefacto** | Sistema de notificaciones y cola de mensajes |
 | **Respuesta** | Reintentos con backoff; encolado para reenvío; alerta si reintentos agotados |
-| **Medida** | Tasa de notificación finalmente entregada ≥ 99%; tiempo máximo en cola ≤ 10 min p95 |
+| **Medida de Respuesta** | • Tasa de notificación finalmente entregada ≥ 99%<br>• Tiempo máximo en cola ≤ 10 min p95<br>• Máximo 3 reintentos con backoff exponencial<br>• Alerta a operaciones si falla definitivamente |
 
 ---
 
-## RN-Q12. Integridad y retención de auditoría
+## EC13: Auditoría - Integridad y retención
 
-| Aspecto | Descripción |
-|---------|-------------|
-| **Contexto** | Acciones sensibles (cancelaciones, asignaciones, cobros) |
+| Atributo | Descripción |
+|----------|-------------|
+| **Identificador** | EC13 |
+| **Atributo de Calidad** | Integridad y retención de auditoría (RNF12) |
+| **Escenario** | Acciones sensibles (cancelaciones, asignaciones, cobros) |
 | **Estímulo** | Visualizar log por parte de rol Auditor |
+| **Fuente del Estímulo** | Usuario con rol Auditor |
+| **Entorno** | Sistema funcionando normalmente |
+| **Artefacto** | Sistema de auditoría y logs inmutables |
 | **Respuesta** | Presentar registros inmutables con usuario, acción, entidad, cambios, fecha, IP |
-| **Medida** | 100% de acciones sensibles registradas; retención ≥ 12 meses; acceso restringido por RBAC |
-
----
-
-## Resumen de Atributos de Calidad
-
-| Atributo | Escenarios |
-|----------|-----------|
-| **⚡ Rendimiento** | RN-Q1, RN-Q2 |
-| **📈 Escalabilidad** | RN-Q3 |
-| **🛡️ Disponibilidad** | RN-Q4 |
-| **🔄 Consistencia** | RN-Q5 |
-| **🔒 Seguridad** | RN-Q6, RN-Q7, RN-Q8 |
-| **👥 Usabilidad** | RN-Q9 |
-| **📊 Observabilidad** | RN-Q10 |
-| **🔔 Resiliencia** | RN-Q11 |
-| **📝 Auditoría** | RN-Q12 |
-
----
-
-## Métricas Clave por Escenario
-
-### Rendimiento
-- **Búsqueda**: p95 ≤ 2s, p99 ≤ 4s, error < 1%
-- **Pago**: p95 ≤ 3s, 0% pérdida de eventos
-
-### Disponibilidad y Resiliencia
-- **Sistema general**: ≥ 99.5%
-- **Funciones no-pago ante falla**: ≥ 99%
-- **Notificaciones**: ≥ 99% entregadas
-
-### Seguridad
-- **Bloqueo de accesos inválidos**: 100%
-- **Callbacks inválidos auditados**: 100%
-- **Rate limiting**: Degradación < 10%
-
-### Calidad
-- **Accesibilidad WCAG 2.1 AA**: ≥ 90
-- **Trazabilidad**: 100% requests con trace-id
-- **Auditoría**: 100% acciones sensibles registradas
+| **Medida de Respuesta** | • 100% de acciones sensibles registradas<br>• Retención ≥ 12 meses<br>• Acceso restringido por RBAC<br>• Logs inmutables (append-only)<br>• Incluye timestamp, usuario, IP, cambios antes/después |
 
 ---
