@@ -1,5 +1,3 @@
-# Diagramas
-
 <details>
 <summary>Diagrama de Contexto</summary>
 
