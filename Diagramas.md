@@ -15,7 +15,7 @@
 <details>
 <summary>Diagrama de Clases (Vista Conceptual)</summary>
 
-![Uploading Imagen de WhatsApp 2025-11-11 a las 22.37.50_331c02c5.jpg…]()
+![Imagen de WhatsApp 2025-11-11 a las 22 37 50_331c02c5](https://github.com/user-attachments/assets/3f88d318-71ec-450f-a814-9f3e533a5b59)
 
 
 </details>
