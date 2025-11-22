@@ -7,8 +7,7 @@
 | **Identificador** | HU001 |
 | **Nombre** | Buscar disponibilidad |
 | **Descripción** | Como cliente quiero buscar habitaciones disponibles por rango de fechas, ocupación y tipo para elegir la opción que se ajuste a mi viaje. |
-| **Wireframe** | <img width="760" height="780" alt="image" src="https://github.com/user-attachments/assets/9baa4e36-ec55-4f02-92d5-0d71b2b600e8" />
- |
+| **Wireframe** | <img width="760" height="780" alt="image" src="https://github.com/user-attachments/assets/9baa4e36-ec55-4f02-92d5-0d71b2b600e8" /> |
 | **Criterios de Aceptación** | 1. Al ingresar fechas válidas y número de huéspedes, se listan tipos de habitación disponibles con precio total estimado.<br>2. Si no hay disponibilidad, se muestra mensaje y alternativas (fechas cercanas o tipos alternos).<br>3. Se valida que fecha_fin > fecha_inicio y no se permiten fechas pasadas.<br>4. Los resultados muestran nombre, capacidad, plan de tarifa y políticas relevantes.<br>5. Permite aplicar filtros por tipo de habitación.<br>6. El tiempo de respuesta debe ser ≤ 2s en condiciones normales.<br>7. Los datos deben almacenarse en la base de datos MongoDB. |
 
 ---
@@ -20,8 +19,7 @@
 | **Identificador** | HU002 |
 | **Nombre** | Ver detalles de habitación |
 | **Descripción** | Como cliente quiero ver detalles de cada tipo de habitación (amenidades, fotos, políticas) para tomar una decisión informada. |
-| **Wireframe** |<img width="802" height="822" alt="image" src="https://github.com/user-attachments/assets/2d728691-03ba-4bf3-98f8-1b3e3dbd8f77" />
-|
+| **Wireframe** |<img width="802" height="822" alt="image" src="https://github.com/user-attachments/assets/2d728691-03ba-4bf3-98f8-1b3e3dbd8f77" />|
 | **Criterios de Aceptación** | 1. El detalle muestra: nombre, capacidad, camas, amenidades, fotos, políticas de cancelación y check-in/out, precio por noche y cargos adicionales.<br>2. Las fotos se pueden navegar en carrusel.<br>3. Las políticas se muestran de forma legible y explícita.<br>4. La información debe cargarse desde la base de datos MongoDB.<br>5. La interfaz debe ser accesible y cumplir con WCAG 2.1 AA. |
 
 ---
@@ -33,7 +31,8 @@
 | **Identificador** | HU003 |
 | **Nombre** | Seleccionar habitación y tarifa |
 | **Descripción** | Como cliente quiero seleccionar un tipo de habitación y un plan de tarifa (reembolsable/no reembolsable, desayuno incluido, etc.) para continuar con la reserva. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |
+<img width="406" height="807" alt="image" src="https://github.com/user-attachments/assets/f47b854a-b0bd-41e0-8a94-f158653fab51" />|
 | **Criterios de Aceptación** | 1. Puedo elegir entre planes de tarifa disponibles para las fechas; se recalcula el total.<br>2. No permite seleccionar tarifas no aplicables al rango de fechas.<br>3. Se guarda la selección temporalmente en el carrito/pre-reserva.<br>4. El sistema muestra claramente las diferencias entre planes (reembolsable vs no reembolsable).<br>5. El recálculo del precio debe ser inmediato y preciso.<br>6. Los datos se almacenan temporalmente en MongoDB. |
 
 ---
@@ -45,7 +44,7 @@
 | **Identificador** | HU004 |
 | **Nombre** | Crear reserva (pre-reserva) |
 | **Descripción** | Como cliente quiero crear una pre-reserva ingresando mis datos para asegurar la disponibilidad mientras pago. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |<img width="457" height="736" alt="image" src="https://github.com/user-attachments/assets/fd4d6fbf-3164-4c65-b080-814052975992" />|
 | **Criterios de Aceptación** | 1. Se solicitan datos mínimos: nombre, email, teléfono, país, documento opcional, preferencias.<br>2. Se genera un identificador de pre-reserva con expiración (por ejemplo, 15 minutos).<br>3. Si expira, la disponibilidad se libera automáticamente.<br>4. El sistema valida formato de email y teléfono.<br>5. Se retiene el inventario durante el período de pre-reserva.<br>6. Se implementa TTL (Time To Live) en MongoDB para expiración automática.<br>7. El sistema cumple con RGPD/consentimiento para datos personales. |
 
 ---
@@ -57,7 +56,7 @@
 | **Identificador** | HU005 |
 | **Nombre** | Pago en línea (preautorización/cobro) |
 | **Descripción** | Como cliente quiero pagar en línea con tarjeta u otros medios para confirmar mi reserva. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |<img width="542" height="722" alt="image" src="https://github.com/user-attachments/assets/1f961d27-0197-47b3-af9e-2953943cc0a2" />|
 | **Criterios de Aceptación** | 1. Se redirige a la pasarela de pagos segura y se retorna con estado (aprobado, rechazado, pendiente).<br>2. En caso de aprobación, se confirma la reserva y se envía comprobante.<br>3. En rechazo, se mantiene la pre-reserva hasta su expiración y se muestra opción de reintentar.<br>4. El sistema valida firma/nonce del proveedor de pagos.<br>5. Se manejan webhooks asíncronos para confirmaciones de pago.<br>6. No se almacenan datos de tarjeta (PAN); se usa tokenización.<br>7. El procesamiento debe completarse en ≤ 3s p95.<br>8. Todos los eventos de pago se registran en auditoría. |
 
 ---
@@ -69,7 +68,7 @@
 | **Identificador** | HU006 |
 | **Nombre** | Confirmación de reserva |
 | **Descripción** | Como cliente quiero recibir una confirmación por email/SMS para tener constancia de mi reserva. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |<img width="363" height="836" alt="image" src="https://github.com/user-attachments/assets/a0f82b12-d7e0-4a37-a6e9-dd2d72a96cba" />|
 | **Criterios de Aceptación** | 1. Se envía correo con número de reserva, detalles de estancia, políticas y comprobante de pago.<br>2. El estado de la reserva cambia a "Confirmada".<br>3. Puedo ver/descargar la confirmación desde mi perfil o enlace.<br>4. El sistema implementa reintentos con backoff exponencial en caso de fallo de envío.<br>5. Se registra el estado de entregabilidad de cada notificación.<br>6. El cliente puede solicitar reenvío de la confirmación.<br>7. Las notificaciones se encolan para procesamiento asíncrono. |
 
 ---
@@ -81,7 +80,8 @@
 | **Identificador** | HU007 |
 | **Nombre** | Cancelar reserva |
 | **Descripción** | Como cliente quiero cancelar mi reserva según políticas para ajustar mis planes. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |<img width="357" height="850" alt="image" src="https://github.com/user-attachments/assets/a32c6d80-f2e9-40ab-9b33-f12e340b8ed4" />
+|
 | **Criterios de Aceptación** | 1. Si la política es reembolsable y está dentro del plazo, se solicita reversión total/parcial del pago.<br>2. Se notifica el resultado de la cancelación y el tiempo estimado de reembolso.<br>3. Si no es cancelable, se muestra mensaje con la política y no permite la acción.<br>4. Para tarifas no reembolsables, se solicita confirmación final antes de proceder.<br>5. Se valida la ventana de cancelación (ej. 48 horas antes).<br>6. Todas las cancelaciones se registran en auditoría con usuario/fecha/IP/motivo.<br>7. El inventario se libera inmediatamente tras la cancelación. |
 
 ---
@@ -93,7 +93,7 @@
 | **Identificador** | HU008 |
 | **Nombre** | Modificar reserva (fechas, huéspedes) |
 | **Descripción** | Como cliente quiero modificar fechas o cantidad de huéspedes para adecuar mi estancia. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |<img width="540" height="762" alt="image" src="https://github.com/user-attachments/assets/fae3d8a9-0bf0-42e9-8f03-b4855871019e" />|
 | **Criterios de Aceptación** | 1. Solo permite modificación si la política lo permite y hay disponibilidad.<br>2. Se recalcula el precio y se cobra/difiere diferencia si aplica.<br>3. Se registra un historial de cambios en la reserva.<br>4. El sistema valida disponibilidad en las nuevas fechas antes de confirmar.<br>5. Se notifica al cliente sobre cambios en el precio total.<br>6. Las modificaciones se auditan con timestamp y usuario.<br>7. Se envía confirmación actualizada tras la modificación exitosa. |
 
 ---
