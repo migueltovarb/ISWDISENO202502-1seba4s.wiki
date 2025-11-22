@@ -104,7 +104,7 @@
 | **Identificador** | HU009 |
 | **Nombre** | Check-in en recepción |
 | **Descripción** | Como recepcionista quiero registrar el check-in de una reserva para marcar la habitación como ocupada. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |<img width="724" height="461" alt="image" src="https://github.com/user-attachments/assets/5a0e9001-7427-4001-9b1c-1504f91f8255" />|
 | **Criterios de Aceptación** | 1. Se valida identidad del huésped y estado "Confirmada".<br>2. Se asigna habitación específica (si no se asignó previamente) y se cambia estado a "Check-in Completado".<br>3. Se registra hora, usuario que atendió, y se puede imprimir o enviar registro.<br>4. Si la política requiere preautorización de depósito, se captura o renueva.<br>5. Si la preautorización falla, no se completa el check-in.<br>6. Se permite early check-in con cargo adicional si aplica.<br>7. Todas las acciones se registran en auditoría. |
 
 ---
