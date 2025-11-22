@@ -7,7 +7,9 @@
 | **Identificador** | HU001 |
 | **Nombre** | Buscar disponibilidad |
 | **Descripción** | Como cliente quiero buscar habitaciones disponibles por rango de fechas, ocupación y tipo para elegir la opción que se ajuste a mi viaje. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** | 
+<img width="760" height="780" alt="image" src="https://github.com/user-attachments/assets/9baa4e36-ec55-4f02-92d5-0d71b2b600e8" />
+ |
 | **Criterios de Aceptación** | 1. Al ingresar fechas válidas y número de huéspedes, se listan tipos de habitación disponibles con precio total estimado.<br>2. Si no hay disponibilidad, se muestra mensaje y alternativas (fechas cercanas o tipos alternos).<br>3. Se valida que fecha_fin > fecha_inicio y no se permiten fechas pasadas.<br>4. Los resultados muestran nombre, capacidad, plan de tarifa y políticas relevantes.<br>5. Permite aplicar filtros por tipo de habitación.<br>6. El tiempo de respuesta debe ser ≤ 2s en condiciones normales.<br>7. Los datos deben almacenarse en la base de datos MongoDB. |
 
 ---
