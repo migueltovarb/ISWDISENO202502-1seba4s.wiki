@@ -1,4 +1,4 @@
-## Para las 8 HU Priorizadas
+## Para las 4 HU Priorizadas
 
 ---
 
