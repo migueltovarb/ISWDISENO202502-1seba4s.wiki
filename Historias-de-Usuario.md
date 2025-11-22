@@ -248,7 +248,7 @@
 | **Identificador** | HU021 |
 | **Nombre** | Seguridad y auditoría |
 | **Descripción** | Como auditor quiero ver un registro de acciones sensibles para cumplir con controles. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |<img width="709" height="651" alt="image" src="https://github.com/user-attachments/assets/64858f4a-e24a-460b-8f58-e34431a114ed" />|
 | **Criterios de Aceptación** | 1. Se registra: usuario, acción, entidad, cambios, fecha y IP.<br>2. Solo roles autorizados pueden ver el log.<br>3. Logs son inmutables y retenidos por el período definido (≥ 12 meses).<br>4. Se registran todas las acciones sensibles: creación/modificación/cancelación de reservas, cambios de estado, operaciones de pago.<br>5. Los logs incluyen ID de correlación para trazabilidad.<br>6. Se implementa RBAC con roles: Cliente, Staff, Admin, Auditor.<br>7. 100% de peticiones inválidas son bloqueadas y registradas. |
 
 ---
@@ -260,7 +260,7 @@
 | **Identificador** | HU022 |
 | **Nombre** | Accesibilidad y usabilidad |
 | **Descripción** | Como cliente quiero una interfaz accesible y usable para completar reservas sin fricción. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |N/A|
 | **Criterios de Aceptación** | 1. Cumplimiento mínimo WCAG 2.1 AA: contraste, foco visible, etiquetas, navegación por teclado.<br>2. Mensajes de error claros con sugerencias de corrección.<br>3. Tiempos de carga de búsqueda < 2s en condiciones normales.<br>4. Soporte para lectores de pantalla con etiquetas ARIA.<br>5. Auditoría con Lighthouse/axe ≥ 90 puntos.<br>6. Formularios con validación en tiempo real.<br>7. Diseño responsive para móviles, tablets y desktop. |
 
 ---
