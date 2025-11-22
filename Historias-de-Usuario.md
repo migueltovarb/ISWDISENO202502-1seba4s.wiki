@@ -20,7 +20,8 @@
 | **Identificador** | HU002 |
 | **Nombre** | Ver detalles de habitación |
 | **Descripción** | Como cliente quiero ver detalles de cada tipo de habitación (amenidades, fotos, políticas) para tomar una decisión informada. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |<img width="802" height="822" alt="image" src="https://github.com/user-attachments/assets/2d728691-03ba-4bf3-98f8-1b3e3dbd8f77" />
+|
 | **Criterios de Aceptación** | 1. El detalle muestra: nombre, capacidad, camas, amenidades, fotos, políticas de cancelación y check-in/out, precio por noche y cargos adicionales.<br>2. Las fotos se pueden navegar en carrusel.<br>3. Las políticas se muestran de forma legible y explícita.<br>4. La información debe cargarse desde la base de datos MongoDB.<br>5. La interfaz debe ser accesible y cumplir con WCAG 2.1 AA. |
 
 ---
