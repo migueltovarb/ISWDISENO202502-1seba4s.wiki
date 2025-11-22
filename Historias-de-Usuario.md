@@ -31,8 +31,7 @@
 | **Identificador** | HU003 |
 | **Nombre** | Seleccionar habitación y tarifa |
 | **Descripción** | Como cliente quiero seleccionar un tipo de habitación y un plan de tarifa (reembolsable/no reembolsable, desayuno incluido, etc.) para continuar con la reserva. |
-| **Wireframe** |
-<img width="406" height="807" alt="image" src="https://github.com/user-attachments/assets/f47b854a-b0bd-41e0-8a94-f158653fab51" />|
+| **Wireframe** |<img width="406" height="807" alt="image" src="https://github.com/user-attachments/assets/f47b854a-b0bd-41e0-8a94-f158653fab51" />|
 | **Criterios de Aceptación** | 1. Puedo elegir entre planes de tarifa disponibles para las fechas; se recalcula el total.<br>2. No permite seleccionar tarifas no aplicables al rango de fechas.<br>3. Se guarda la selección temporalmente en el carrito/pre-reserva.<br>4. El sistema muestra claramente las diferencias entre planes (reembolsable vs no reembolsable).<br>5. El recálculo del precio debe ser inmediato y preciso.<br>6. Los datos se almacenan temporalmente en MongoDB. |
 
 ---
