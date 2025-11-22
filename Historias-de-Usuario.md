@@ -140,7 +140,7 @@
 | **Identificador** | HU012 |
 | **Nombre** | Gestión de tarifas y planes |
 | **Descripción** | Como administrador quiero definir planes de tarifa por temporada, políticas de cancelación y condiciones para controlar precios y promociones. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |<img width="777" height="401" alt="image" src="https://github.com/user-attachments/assets/684de115-c10c-4013-8654-590406035c13" />|
 | **Criterios de Aceptación** | 1. Tarifas por fecha, día de la semana, temporada o evento.<br>2. Políticas reembolsables/no reembolsables con ventanas de cancelación.<br>3. Precios se aplican correctamente en búsquedas y reservas.<br>4. Se pueden definir tarifas con desayuno incluido u otros servicios.<br>5. El sistema valida que no haya solapamiento de tarifas conflictivas.<br>6. Los cambios en tarifas no afectan reservas ya confirmadas.<br>7. Se registra historial de cambios de tarifas para auditoría. |
 
 ---
@@ -152,7 +152,7 @@
 | **Identificador** | HU013 |
 | **Nombre** | Calendario de disponibilidad |
 | **Descripción** | Como recepcionista/administrador quiero ver un calendario de ocupación por día y tipo de habitación para gestionar la operación. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |<img width="707" height="736" alt="image" src="https://github.com/user-attachments/assets/728839d9-d04a-4ded-9922-ef4a2318ffb6" />|
 | **Criterios de Aceptación** | 1. Vista por mes/semana con total de habitaciones disponibles/ocupadas/bloqueadas.<br>2. Permite bloquear habitaciones por mantenimiento.<br>3. Actualización en tiempo casi real al confirmar/cancelar.<br>4. Código de colores para estados: disponible, ocupada, bloqueada, limpieza.<br>5. Se puede filtrar por tipo de habitación.<br>6. Permite navegación entre meses/semanas.<br>7. Muestra porcentaje de ocupación por día. |
 
 ---
@@ -164,7 +164,7 @@
 | **Identificador** | HU014 |
 | **Nombre** | Bloqueo por mantenimiento |
 | **Descripción** | Como administrador quiero bloquear una habitación por mantenimiento con rango de fechas para asegurar que no se asigne. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |<img width="507" height="684" alt="image" src="https://github.com/user-attachments/assets/076a0525-3058-4f72-b32b-0970d734480b" />|
 | **Criterios de Aceptación** | 1. No permite bloquear si ya está ocupada en ese rango; sugiere fechas alternas.<br>2. Las búsquedas excluyen habitaciones bloqueadas.<br>3. Registro de motivo y responsable.<br>4. Se puede especificar el tipo de mantenimiento (preventivo, correctivo, etc.).<br>5. El sistema notifica cuando el bloqueo está próximo a expirar.<br>6. Se puede desbloquear anticipadamente si el mantenimiento finaliza antes.<br>7. Todos los bloqueos se registran en auditoría. |
 
 ---
@@ -176,7 +176,7 @@
 | **Identificador** | HU015 |
 | **Nombre** | Autenticación y perfil de usuario |
 | **Descripción** | Como cliente quiero registrarme/iniciar sesión y ver mi historial para gestionar mis reservas. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |<img width="770" height="631" alt="image" src="https://github.com/user-attachments/assets/dabec971-4ef3-49b6-9577-19b8c65a6562" />|
 | **Criterios de Aceptación** | 1. Registro con email verificado y contraseña segura; login con JWT.<br>2. Puedo ver reservas activas, pasadas y descargar comprobantes.<br>3. Puedo actualizar datos de contacto y preferencias.<br>4. El sistema implementa recuperación de contraseña segura.<br>5. Las contraseñas se almacenan con hash seguro (bcrypt).<br>6. Los tokens JWT tienen expiración configurable y refresh tokens.<br>7. Se implementa RBAC (Role-Based Access Control) para diferentes roles. |
 
 ---
@@ -188,7 +188,7 @@
 | **Identificador** | HU016 |
 | **Nombre** | Notificaciones transaccionales |
 | **Descripción** | Como sistema quiero enviar notificaciones de confirmación, modificación, cancelación, check-in y check-out para mantener informado al cliente. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |<img width="797" height="742" alt="image" src="https://github.com/user-attachments/assets/21e73d67-ea73-4ccb-80a9-cbf7d2d7e282" />|
 | **Criterios de Aceptación** | 1. Email/SMS se envían en los eventos clave con plantillas claras.<br>2. Reintentos en caso de fallo y registro de entregabilidad.<br>3. El cliente puede actualizar preferencias de notificación (email/sms).<br>4. Se implementa encolado para procesamiento asíncrono.<br>5. Reintentos con backoff exponencial (máximo 3 intentos).<br>6. Circuit breaker se abre por 60s tras fallos consecutivos.<br>7. Tasa de notificación finalmente entregada ≥ 99%. |
 
 ---
@@ -200,7 +200,7 @@
 | **Identificador** | HU017 |
 | **Nombre** | Búsqueda y gestión de reservas por staff |
 | **Descripción** | Como recepcionista quiero buscar reservas por nombre, código, fechas o estado para atender solicitudes rápidamente. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |<img width="800" height="711" alt="image" src="https://github.com/user-attachments/assets/909d7c95-8e79-4e1b-b45e-cfa323722f72" />|
 | **Criterios de Aceptación** | 1. Filtros por estado: Pre-reserva, Confirmada, Check-in, Completada, Cancelada.<br>2. Resultados con paginación y datos clave.<br>3. Acciones rápidas: ver, modificar, cancelar (según política).<br>4. Búsqueda por múltiples criterios simultáneos.<br>5. Exportación de resultados a CSV.<br>6. Ordenamiento por fecha, estado, nombre.<br>7. Solo usuarios con rol "Staff" o superior pueden acceder. |
 
 ---
@@ -212,7 +212,7 @@
 | **Identificador** | HU018 |
 | **Nombre** | Pagos diferidos y depósitos |
 | **Descripción** | Como administrador quiero configurar depósitos y pagos diferidos para adecuarme a políticas del hotel. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |<img width="797" height="742" alt="image" src="https://github.com/user-attachments/assets/5f424432-1488-40c8-a40f-fa53d6b22ba3" />|
 | **Criterios de Aceptación** | 1. Definir porcentaje de depósito a la reserva y saldo al check-in.<br>2. Pasarela maneja preautorizaciones y captura al check-in.<br>3. Se muestran claramente al cliente antes de pagar.<br>4. El sistema calcula automáticamente el monto del depósito.<br>5. Se puede configurar por tipo de habitación o tarifa.<br>6. Las preautorizaciones tienen validez configurable.<br>7. Se registran todas las transacciones de depósito en auditoría. |
 
 ---
@@ -224,7 +224,7 @@
 | **Identificador** | HU019 |
 | **Nombre** | Soporte multi-moneda e impuestos |
 | **Descripción** | Como cliente quiero ver precios en mi moneda y con impuestos claros para entender el costo final. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |<img width="713" height="514" alt="image" src="https://github.com/user-attachments/assets/462c0d2e-21e8-41dd-a9b9-c186ad076991" />|
 | **Criterios de Aceptación** | 1. Conversión de moneda informativa con tasa y fecha de referencia.<br>2. Desglose de impuestos y cargos obligatorios antes de pagar.<br>3. Moneda de cobro real se indica explícitamente.<br>4. Se soportan al menos las monedas principales (USD, EUR, COP).<br>5. Las tasas de cambio se actualizan diariamente.<br>6. El desglose incluye IVA, tasas turísticas y otros cargos.<br>7. El cliente puede cambiar la moneda de visualización. |
 
 ---
