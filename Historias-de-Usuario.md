@@ -116,7 +116,7 @@
 | **Identificador** | HU010 |
 | **Nombre** | Check-out en recepción |
 | **Descripción** | Como recepcionista quiero ejecutar el check-out con cargos extra (minibar, late checkout) para cerrar la estancia correctamente. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |<img width="731" height="465" alt="image" src="https://github.com/user-attachments/assets/8e65f5bd-db5e-4302-b022-dcb49ac6c22c" />|
 | **Criterios de Aceptación** | 1. Se agregan cargos extra y se recalcula el total final.<br>2. Se genera cargo adicional en la pasarela de pagos o se devuelve depósito si corresponde.<br>3. Estado de reserva cambia a "Completada" y la habitación a "Limpieza Pendiente".<br>4. Se permite late check-out con cargo si la política lo permite.<br>5. Se libera la preautorización o se devuelve el depósito si no hay cargos adicionales.<br>6. Se emite recibo/factura con desglose de impuestos.<br>7. Todas las transacciones se registran en auditoría. |
 
 ---
@@ -128,7 +128,7 @@
 | **Identificador** | HU011 |
 | **Nombre** | Gestión de catálogo (tipos de habitación) |
 | **Descripción** | Como administrador quiero crear/editar/eliminar tipos de habitación para mantener actualizado el inventario. |
-| **Wireframe** | [Pendiente] |
+| **Wireframe** |<img width="778" height="723" alt="image" src="https://github.com/user-attachments/assets/83a7510f-b53d-46b7-b7fd-7d8aa565982c" />|
 | **Criterios de Aceptación** | 1. CRUD con validaciones: nombre único, capacidad > 0, amenities, fotos.<br>2. No permite eliminación si hay reservas futuras vinculadas.<br>3. Cambios se auditan con usuario/fecha.<br>4. El sistema valida integridad referencial antes de eliminar.<br>5. Se pueden cargar múltiples fotos por tipo de habitación.<br>6. Los cambios se reflejan inmediatamente en búsquedas.<br>7. Solo usuarios con rol "Administrador" pueden realizar estas operaciones. |
 
 ---
