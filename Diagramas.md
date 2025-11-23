@@ -25,5 +25,6 @@ Estructura real de paquetes y clases en el código (Clean Architecture + Hexagon
 ## 5. Diagrama de Despliegue (C4 - Nivel 3 / UML 2.5)
 Arquitectura completa de producción: Kubernetes, Redis, MongoDB Replica Set, observabilidad, CI/CD, backups, CDN, etc.
 
-<img width="1365" height="585" alt="image" src="https://github.com/user-attachments/assets/9967fe67-1923-4b15-8c31-78e3b0d3d361" />
+<img width="1365" height="592" alt="image" src="https://github.com/user-attachments/assets/9b965394-0129-4ca1-8fba-6bb5d24f5a46" />
+
 
