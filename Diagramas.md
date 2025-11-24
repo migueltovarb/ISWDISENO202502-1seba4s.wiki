@@ -15,7 +15,7 @@
 
 ## 4. Diagrama de Clases - Vista de Desarrollo
 
-![Diagrama de Clases - Vista de Desarrollo](https://github.com/user-attachments/assets/12d2a07d-54a3-4404-be3c-5e84eb6856a4)
+<img width="1533" height="488" alt="image" src="https://github.com/user-attachments/assets/5db6d33b-646e-4dd3-b0ab-3788c20b21a9" />
 
 ## 5. Diagrama de Despliegue 
 
