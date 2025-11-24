@@ -11,7 +11,7 @@
 
 ## 3. Diagrama de Clases - Vista Conceptual
 
-<img width="779" height="863" alt="image" src="https://github.com/user-attachments/assets/d6c249f6-8595-46bf-b713-b798368d60ec" />
+<img width="1026" height="859" alt="image" src="https://github.com/user-attachments/assets/2832daa7-6c0c-46e7-9b45-53fa5cb4e3d8" />
 
 ## 4. Diagrama de Clases - Vista de Desarrollo
 
