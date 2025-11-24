@@ -3,7 +3,7 @@
 
 ## 1. Diagrama de Contexto
 
-(https://github.com/user-attachments/assets/c77abfb7-79f0-412b-b7c1-f61d94f55b95)
+<img width="832" height="723" alt="image" src="https://github.com/user-attachments/assets/ded167e2-695b-4740-8f8b-eed0fde0c917" />
 
 ## 2. Diagrama de Componentes 
 
@@ -11,7 +11,7 @@
 
 ## 3. Diagrama de Clases - Vista Conceptual
 
-(https://github.com/user-attachments/assets/3f88d318-71ec-450f-a814-9f3e533a5b59)
+<img width="1039" height="752" alt="image" src="https://github.com/user-attachments/assets/80ba21e9-7aa4-440d-aac6-ad118062700f" />
 
 ## 4. Diagrama de Clases - Vista de Desarrollo
 
